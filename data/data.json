@@ -1,0 +1,285 @@
+{
+  "academy": {
+    "name": "КіберЛьвів",
+    "fullName": "Кіберспортивна академія «КіберЛьвів»",
+    "city": "Львів",
+    "address": "вул. Стрийська, 48Г, IT-Кластер Простір, Львів",
+    "phone": "+38 (067) 412-88-30",
+    "email": "academy@cyberlviv.ua",
+    "schedule": "Пн–Нд: 10:00 – 22:00",
+    "stats": {
+      "graduates": 640,
+      "proContracts": 28,
+      "avgRankGain": "+42%",
+      "coachesCount": 12
+    }
+  },
+  "disciplines": [
+    {
+      "id": "cs2",
+      "name": "Counter-Strike 2",
+      "shortName": "CS2",
+      "category": "Tactical FPS",
+      "image": "assets/images/discipline-tactical.png",
+      "description": "Точність стрільби, гранати (lineups), командна ротація, читання економіки та ретейки.",
+      "optimalSplit": { "matches": 45, "mechanics": 30, "vod": 25 },
+      "ranks": ["Silver / 1–4k", "Nova / 5–9k", "MG / 10–14k", "FACEIT Lvl 7–9", "FACEIT Lvl 10+"],
+      "minWeeklyHours": 10
+    },
+    {
+      "id": "dota2",
+      "name": "Dota 2",
+      "shortName": "Dota 2",
+      "category": "MOBA",
+      "image": "assets/images/discipline-moba.png",
+      "description": "Макроконтроль карти, драфти, таймінги об'єктів, мікроконтроль лінії та командні файти.",
+      "optimalSplit": { "matches": 50, "mechanics": 20, "vod": 30 },
+      "ranks": ["Herald–Crusader", "Archon–Legend", "Ancient", "Divine", "Immortal"],
+      "minWeeklyHours": 12
+    },
+    {
+      "id": "valorant",
+      "name": "Valorant",
+      "shortName": "Valorant",
+      "category": "Tactical FPS",
+      "image": "assets/images/discipline-tactical.png",
+      "description": "Контроль віддачі, комбінації здібностей агентів, позиціонування прицілу та клатч-ситуації.",
+      "optimalSplit": { "matches": 45, "mechanics": 35, "vod": 20 },
+      "ranks": ["Iron–Silver", "Gold–Platinum", "Diamond", "Ascendant", "Immortal–Radiant"],
+      "minWeeklyHours": 10
+    },
+    {
+      "id": "lol",
+      "name": "League of Legends",
+      "shortName": "LoL",
+      "category": "MOBA",
+      "image": "assets/images/discipline-moba.png",
+      "description": "Керування хвилями міньйонів, трекінг лісника, базова макро-ротація та підготовка до об'єктів.",
+      "optimalSplit": { "matches": 50, "mechanics": 25, "vod": 25 },
+      "ranks": ["Iron–Silver", "Gold–Emerald", "Diamond", "Master", "Grandmaster+"],
+      "minWeeklyHours": 10
+    }
+  ],
+  "programs": [
+    {
+      "id": "cs2-precision",
+      "title": "CS2: Механіка та Тактика FACEIT 10",
+      "discipline": "cs2",
+      "disciplineLabel": "CS2",
+      "level": "intermediate",
+      "levelLabel": "Аматор / Середній",
+      "format": "hybrid",
+      "formatLabel": "Гібрид (Львів + Онлайн)",
+      "durationWeeks": 8,
+      "hoursPerWeek": 14,
+      "priceUah": 4200,
+      "coachId": "coach-koval",
+      "image": "assets/images/discipline-tactical.png",
+      "summary": "Системний курс для виходу на 2000+ ELO FACEIT: калібрування сенси, структуровані Aim-рутини, утиліта та позиційна гра.",
+      "curriculum": [
+        "Аудит поточного конфігу, кросхеру та м'язової пам'яті",
+        "Протоколи розминки (25 хв DM + Prefire) перед рейтингом",
+        "Розбір 2 демо-записів щотижня з фокусом на позиціонування",
+        "Командні праки (scrims) проти академічних складів Львова"
+      ],
+      "recommendedRatio": { "matches": 45, "mechanics": 30, "vod": 25 }
+    },
+    {
+      "id": "dota2-macro",
+      "title": "Dota 2: Макроконтроль та Драфт",
+      "discipline": "dota2",
+      "disciplineLabel": "Dota 2",
+      "level": "advanced",
+      "levelLabel": "Напівпро / Просунутий",
+      "format": "online",
+      "formatLabel": "Онлайн",
+      "durationWeeks": 10,
+      "hoursPerWeek": 18,
+      "priceUah": 4800,
+      "coachId": "coach-savchuk",
+      "image": "assets/images/discipline-moba.png",
+      "summary": "Поглиблена програма для гравців від 4000 MMR: темп карти, контроль Рошана, побудова драфту та комунікація капітана.",
+      "curriculum": [
+        "Аналіз стадії лайнінгу: агресивні та захисні патерни",
+        "Читання віжену та пересування ворожої п'ятірки",
+        "Пул із 4 сигнатурних героїв під актуальну мету",
+        "Психологія камбеку та дисципліна в пізній грі"
+      ],
+      "recommendedRatio": { "matches": 50, "mechanics": 20, "vod": 30 }
+    },
+    {
+      "id": "valorant-radiant",
+      "title": "Valorant: Шлях до Ascendant+",
+      "discipline": "valorant",
+      "disciplineLabel": "Valorant",
+      "level": "beginner",
+      "levelLabel": "Базовий / Старт",
+      "format": "offline",
+      "formatLabel": "Офлайн (Арена Львів)",
+      "durationWeeks": 6,
+      "hoursPerWeek": 10,
+      "priceUah": 3600,
+      "coachId": "coach-melnyk",
+      "image": "assets/images/coach-bootcamp.png",
+      "summary": "Ідеальний старт для новачків та гравців Gold–Platinum: мікропересування (counter-strafe), синхронізація умінь та базова економіка.",
+      "curriculum": [
+        "Техніка стрільби чергами та оптимальний кут піку",
+        "Вибір основної ролі (Duelist, Controller, Initiator, Sentinel)",
+        "Спільні розіграші на точках атаки й захисту",
+        "Профілактика тільту та ведення тренувального щоденника"
+      ],
+      "recommendedRatio": { "matches": 45, "mechanics": 35, "vod": 20 }
+    },
+    {
+      "id": "lol-tempo",
+      "title": "League of Legends: Темп лінії та Об'єкти",
+      "discipline": "lol",
+      "disciplineLabel": "League of Legends",
+      "level": "intermediate",
+      "levelLabel": "Аматор / Середній",
+      "format": "online",
+      "formatLabel": "Онлайн",
+      "durationWeeks": 8,
+      "hoursPerWeek": 12,
+      "priceUah": 3900,
+      "coachId": "coach-savchuk",
+      "image": "assets/images/discipline-moba.png",
+      "summary": "Курс контролю хвиль (freeze/slow push/crash), трекінгу ворожого лісника та грамотних ротацій на Дракона й Барона.",
+      "curriculum": [
+        "Фундамент ластхіту та оптимальні вікна беків",
+        "Взаємодія мід-ліс та підтримка пріоритету на річці",
+        "Розбір командних боїв за таймінгами ультимативних умінь",
+        "Персональний план набору LP без перевантаження"
+      ],
+      "recommendedRatio": { "matches": 50, "mechanics": 25, "vod": 25 }
+    },
+    {
+      "id": "bootcamp-lviv",
+      "title": "Lviv Lions Bootcamp: Командна синергія",
+      "discipline": "cs2",
+      "disciplineLabel": "CS2 / Valorant",
+      "level": "advanced",
+      "levelLabel": "Командний / Турнірний",
+      "format": "offline",
+      "formatLabel": "Офлайн (Арена Львів)",
+      "durationWeeks": 4,
+      "hoursPerWeek": 22,
+      "priceUah": 6500,
+      "coachId": "coach-koval",
+      "image": "assets/images/hero-arena.png",
+      "summary": "Інтенсивний командний буткемп на арені у Львові з підготовкою до студентських та регіональних LAN-турнірів.",
+      "curriculum": [
+        "Побудова командної книги стратегій (Playbook)",
+        "Шоуматчі та розбір помилок у реальному часі",
+        "Робота зі спортивним психологом та режимом сну",
+        "Участь у недільному LAN-кубку КіберЛьвів"
+      ],
+      "recommendedRatio": { "matches": 50, "mechanics": 20, "vod": 30 }
+    },
+    {
+      "id": "esports-health",
+      "title": "Здоровий кіберспорт: Антивигорання",
+      "discipline": "valorant",
+      "disciplineLabel": "Мультидисципліна",
+      "level": "beginner",
+      "levelLabel": "Для всіх рівнів",
+      "format": "hybrid",
+      "formatLabel": "Гібрид (Львів + Онлайн)",
+      "durationWeeks": 4,
+      "hoursPerWeek": 8,
+      "priceUah": 2400,
+      "coachId": "coach-boyko",
+      "image": "assets/images/coach-bootcamp.png",
+      "summary": "Програма балансу навчання, ігор та фізичного відновлення: гімнастика зап'ястя, постава, режим сну та стабільна концентрація.",
+      "curriculum": [
+        "Ергономіка робочого місця, монітора та посадки",
+        "Профілактика тунельного синдрому та втоми очей",
+        "Дихальні техніки між картами для збереження фокусу",
+        "Тайм-менеджмент для поєднання університету та кіберспорту"
+      ],
+      "recommendedRatio": { "matches": 40, "mechanics": 35, "vod": 25 }
+    }
+  ],
+  "coaches": [
+    {
+      "id": "coach-koval",
+      "name": "Орест Коваль",
+      "nickname": "Koval_LV",
+      "role": "Головний тренер CS2",
+      "experience": "7 років у кіберспорті, колишній IGL напівпрофесійних складів",
+      "rating": "3200+ FACEIT ELO",
+      "bio": "Спеціалізується на структурованій побудові раундів, мікрокомунікації та індивідуальній корекції звичок стрільби."
+    },
+    {
+      "id": "coach-savchuk",
+      "name": "Назар Савчук",
+      "nickname": "NazarDraft",
+      "role": "Старший аналітик Dota 2 / LoL",
+      "experience": "6 років тренерської практики, 400+ годин VOD-розборів",
+      "rating": "8400 MMR Immortal",
+      "bio": "Допомагає гравцям позбутися хаотичних рішень на карті, формує чіткий алгоритм дій у перші 15 хвилин гри."
+    },
+    {
+      "id": "coach-melnyk",
+      "name": "Софія Мельник",
+      "nickname": "SophyAim",
+      "role": "Тренерка Valorant та Aim-механіки",
+      "experience": "5 років, призерка європейських жіночих ліг Game Changers",
+      "rating": "Immortal 3 / Radiant Peak",
+      "bio": "Розробляє персональні тренувальні блоки для розвитку швидкості реакції, стабільності трекінгу та впевненості у клатчах."
+    },
+    {
+      "id": "coach-boyko",
+      "name": "Тарас Бойко",
+      "nickname": "DocPulse",
+      "role": "Спортивний психолог та фізіо-консультант",
+      "experience": "8 років спортивної медицини та ментальної підготовки гравців",
+      "rating": "Сертифікований Esports Performance Coach",
+      "bio": "Вчить уникати емоційного вигорання, балансувати навчання в університеті та тренування, контролювати стрес на турнірах."
+    }
+  ],
+  "testimonials": [
+    {
+      "author": "Максим «Vortex» Гриців",
+      "discipline": "CS2 · Студент ІКНІ",
+      "result": "З 1350 до 2150 ELO за 2 місяці",
+      "text": "Раніше я грав по 6 матчів щодня без розбору помилок і стояв на місці. Калькулятор показав, що 85% мого часу йшло на звичайний грінд. Скоротив матчі, додав 30 хвилин полігону й VOD-аналізу — прогрес пішов миттєво."
+    },
+    {
+      "author": "Ірина «Lira» Кравчук",
+      "discipline": "Valorant · Львів",
+      "result": "Gold 2 → Ascendant 1",
+      "text": "Дуже сподобалася атмосфера на арені на Стрийській. Тренерка Софія буквально за два тижні виправила моє позиціонування прицілу, а чіткий тижневий план допоміг не запускати пари в політехніці."
+    },
+    {
+      "author": "Дмитро «Banderas» Петришин",
+      "discipline": "Dota 2 · Капітан студентської команди",
+      "result": "Перемога на Lviv Cyber Cup",
+      "text": "Буткемп перевернув наше уявлення про командну гру. Ми перестали сперечатися в лобі, бо маємо чіткий план підготовки та розподіл ролей. Калькулятор на сайті тепер використовує вся команда."
+    },
+    {
+      "author": "Богдан «Kestrel» Романюк",
+      "discipline": "League of Legends · Онлайн",
+      "result": "Platinum 4 → Diamond 3",
+      "text": "Нарешті зрозумів, що перемога робиться не кількістю каток до 3 ночі, а якісним відновленням і розбором перших 10 хвилин матчу. Дякую Назару за системність!"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Як працює калькулятор аналізу ігрового часу та плану тренувань?",
+      "a": "Ви вводите поточний розподіл вашого часу за тиждень (змагальні матчі, механіка/Aim, розбір демо-записів, сон), обираєте дисципліну, поточний рівень і мету. Алгоритм обчислює індекс ефективності, виявляє перекіс у бік бездумного грінду або дефіциту сну та будує оптимізований тижневий розклад Пн–Нд."
+    },
+    {
+      "q": "Чи підходить академія для початківців?",
+      "a": "Так, у нас є програми для всіх рівнів: від базового курсу з основ механіки та командної комунікації до інтенсивних буткемпів для турнірних команд."
+    },
+    {
+      "q": "Чи можна займатися онлайн з іншого міста або поєднувати з навчанням?",
+      "a": "Звісно. Більшість програм проходять у гібридному або онлайн-форматі у вечірній час та вихідні, щоб ви могли комфортно поєднувати тренування з університетом чи школою."
+    },
+    {
+      "q": "Яке обладнання встановлено на львівській арені «КіберЛьвів»?",
+      "a": "На арені працює 30 професійних станцій на базі відеокарт RTX серії, моніторів 240–360 Гц, низькозатримкової периферії та окрема кімната аналітики з інтерактивним екраном для розбору ігор."
+    }
+  ]
+}

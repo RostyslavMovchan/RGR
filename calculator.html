@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор ігрового часу та плану тренувань — КіберЛьвів</title>
+  <meta name="description" content="Інтерактивний калькулятор аналізу ігрового часу, виявлення перевантаження та автоматичної побудови 7-денного плану тренувань у кіберспорті." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Калькулятор ігрового часу та плану тренувань — КіберЛьвів" />
+  <meta property="og:description" content="Проаналізуйте баланс матчів, Aim-практики, VOD-розбору та сну й отримайте готовий графік на тиждень." />
+  <meta property="og:image" content="assets/images/coach-bootcamp.png" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-cyberlviv.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: "class", theme: { extend: { colors: { obsidian: "#070b14" } } } };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/theme.js"></script>
+  <script src="js/analytics.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen flex flex-col antialiased transition-colors duration-200">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-cyan-500 focus:text-slate-950 focus:font-bold">
+    Перейти до основного вмісту
+  </a>
+
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+        <img src="assets/images/logo-cyberlviv.svg" alt="Логотип КіберЛьвів" width="38" height="38" class="w-9 h-9 rounded-lg" />
+        <span>Кібер<span class="text-cyan-600 dark:text-cyan-400">Львів</span></span>
+      </a>
+      <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="index.html" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Головна</a>
+        <a href="programs.html" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Програми</a>
+        <a href="calculator.html" aria-current="page" class="px-3.5 py-2 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold">Калькулятор плану</a>
+        <a href="about.html" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Про академію</a>
+        <a href="contacts.html" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Контакти</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" data-theme-toggle aria-label="Перемкнути світлу або темну тему" aria-pressed="true" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition">
+          <svg data-icon-sun class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m14.95 6.36l-.7-.7M6.41 6.41l-.7-.7m12.58 0l-.7.7M6.41 17.59l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+          <svg data-icon-moon class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити мобільне меню" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 text-sm">Головна</a>
+      <a href="programs.html" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 text-sm">Програми</a>
+      <a href="calculator.html" aria-current="page" class="block px-3 py-2 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold text-sm">Калькулятор плану</a>
+      <a href="about.html" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 text-sm">Про академію</a>
+      <a href="contacts.html" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 text-sm">Контакти</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-1">
+    <section class="cyber-grid-bg border-b border-slate-200 dark:border-slate-800 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-1">Інтерактивний модуль академії</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-2">Калькулятор ігрового часу та плану тренувань</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl">
+          Вкажіть поточний тижневий розподіл вашого часу та цільовий бюджет. Система проаналізує ефективність тренувань, виявить ризик перевтоми й побудує персональний план на 7 днів.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div id="calc-status-banner" class="hidden mb-6 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-3 text-sm text-cyan-800 dark:text-cyan-200"></div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Форма вхідних параметрів -->
+        <form id="calc-form" novalidate class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 shadow-sm space-y-5">
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
+            1. Поточний ігровий час та параметри
+          </h2>
+
+          <div id="calc-error-box" role="alert" class="hidden rounded-xl border border-rose-500/50 bg-rose-500/10 p-4 text-xs sm:text-sm text-rose-700 dark:text-rose-300"></div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="calc-discipline" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Дисципліна</label>
+              <select id="calc-discipline" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white">
+                <option value="cs2">Counter-Strike 2</option>
+                <option value="dota2">Dota 2</option>
+                <option value="valorant">Valorant</option>
+                <option value="lol">League of Legends</option>
+              </select>
+            </div>
+            <div>
+              <label for="calc-level" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Поточний рівень</label>
+              <select id="calc-level" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white">
+                <option value="beginner">Новачок</option>
+                <option value="intermediate" selected>Аматор / Середній</option>
+                <option value="advanced">Напівпро</option>
+                <option value="tournament">Турнірний склад</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="calc-matches" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Змагальні матчі (Ranked / Scrims), <span class="text-slate-500">год/тиждень</span>
+              </label>
+              <input id="calc-matches" type="text" inputmode="decimal" value="14" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white" />
+            </div>
+
+            <div>
+              <label for="calc-mechanics" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Механіка / Aim / Тренувальний полігон, <span class="text-slate-500">год/тиждень</span>
+              </label>
+              <input id="calc-mechanics" type="text" inputmode="decimal" value="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white" />
+            </div>
+
+            <div>
+              <label for="calc-vod" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Перегляд демо-записів (VOD) та теорія, <span class="text-slate-500">год/тиждень</span>
+              </label>
+              <input id="calc-vod" type="text" inputmode="decimal" value="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calc-sleep" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Сон, <span class="text-slate-500">год/добу</span>
+                </label>
+                <input id="calc-sleep" type="text" inputmode="decimal" value="7.5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label for="calc-target-hours" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Цільовий бюджет, <span class="text-slate-500">год/тиж.</span>
+                </label>
+                <input id="calc-target-hours" type="text" inputmode="decimal" value="16" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label for="calc-intensity" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Режим інтенсивності</label>
+              <select id="calc-intensity" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white">
+                <option value="balanced" selected>Збалансований (1 день відновлення)</option>
+                <option value="study">Навчання + Кіберспорт (2 дні відновлення)</option>
+                <option value="intensive">Інтенсивний буткемп</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" class="flex-1 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-bold text-sm shadow hover:opacity-95 transition">
+              Розрахувати план
+            </button>
+            <button id="btn-reset-calc" type="button" class="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Скинути
+            </button>
+          </div>
+        </form>
+
+        <!-- Результати розрахунку -->
+        <div class="lg:col-span-7 space-y-6">
+          <div id="calc-results-empty" class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/50 p-10 text-center">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Готові до аналізу</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+              Заповніть поля ліворуч та натисніть «Розрахувати план», щоб отримати індекс ефективності, діаграми та покроковий тижневий розклад.
+            </p>
+          </div>
+
+          <div id="calc-results-content" class="hidden space-y-6">
+            <!-- Метрики -->
+            <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Індекс ефективності</div>
+                <div id="res-score" class="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 mt-1">—</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Годин на тиждень</div>
+                <div id="res-total-hours" class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">—</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Ризик вигорання</div>
+                <div id="res-burnout" class="text-2xl font-extrabold mt-1">—</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Прогноз прогресу</div>
+                <div id="res-eta-weeks" class="text-2xl font-extrabold text-violet-600 dark:text-violet-400 mt-1">—</div>
+              </div>
+            </div>
+
+            <div id="calc-warning-box" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs sm:text-sm text-amber-800 dark:text-amber-200"></div>
+
+            <!-- Діагноз -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+              <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">Аналітичний висновок</h2>
+              <p id="res-diagnosis" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Діаграми Chart.js -->
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Рекомендований розподіл часу</h3>
+                <div class="h-60"><canvas id="chart-split"></canvas></div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Поточний vs Оптимальний план</h3>
+                <div class="h-60"><canvas id="chart-compare"></canvas></div>
+              </div>
+            </div>
+
+            <!-- Таблиця плану на 7 днів -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">2. Персональний план тренувань (Пн–Нд)</h3>
+                <div class="flex flex-wrap gap-2">
+                  <button id="btn-save-plan" type="button" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs hover:bg-cyan-400 transition">
+                    Зберегти план
+                  </button>
+                  <button id="btn-export-plan" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    Експорт (.txt)
+                  </button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                      <th class="py-2.5 px-3">День</th>
+                      <th class="py-2.5 px-3">Режим</th>
+                      <th class="py-2.5 px-3 text-center">Механіка</th>
+                      <th class="py-2.5 px-3 text-center">Матчі</th>
+                      <th class="py-2.5 px-3 text-center">VOD</th>
+                      <th class="py-2.5 px-3 text-center">Всього</th>
+                      <th class="py-2.5 px-3">Фокус сесії</th>
+                    </tr>
+                  </thead>
+                  <tbody id="res-schedule-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between gap-3">
+      <span>© <span id="current-year">2026</span> Кіберспортивна академія «КіберЛьвів»</span>
+      <span><a href="contacts.html" class="text-cyan-600 dark:text-cyan-400 hover:underline">Записатися на консультацію з тренером →</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+</body>
+</html>

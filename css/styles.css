@@ -1,0 +1,92 @@
+/* Кастомні стилі порталу «КіберЛьвів» на доповнення до Tailwind CSS */
+
+:root {
+  --cyber-cyan: #06b6d4;
+  --cyber-violet: #7c3aed;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Тонка стилізація скролбару */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.75);
+}
+
+/* Сітка-фон для hero та акцентних секцій */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.12) 1px, transparent 1px);
+}
+
+/* Неонове сяйво для акцентних карток */
+.cyber-glow {
+  box-shadow: 0 0 28px -8px rgba(6, 182, 212, 0.35);
+}
+
+.dark .cyber-glow {
+  box-shadow: 0 0 36px -6px rgba(6, 182, 212, 0.28), 0 0 24px -10px rgba(124, 58, 237, 0.3);
+}
+
+/* Підлаштування пагінації Swiper */
+.swiper-pagination-bullet {
+  background: #64748b !important;
+  opacity: 0.5 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #06b6d4 !important;
+  opacity: 1 !important;
+  width: 22px !important;
+  border-radius: 9999px !important;
+  transition: width 0.25s ease;
+}
+
+/* Доступність: чіткий focus-visible контур */
+:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+}
+
+/* Стан анімації модального вікна */
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

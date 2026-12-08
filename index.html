@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КіберЛьвів — Портал кіберспортивної академії у Львові</title>
+  <meta name="description" content="Кіберспортивна академія «КіберЛьвів»: системні тренування з CS2, Dota 2, Valorant та League of Legends. Інтерактивний калькулятор аналізу ігрового часу та плану тренувань." />
+  <meta name="keywords" content="кіберспорт Львів, академія кіберспорту, КіберЛьвів, тренування CS2, Dota 2, Valorant, калькулятор тренувань" />
+  <meta name="author" content="Кіберспортивна академія КіберЛьвів" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Соціальні мережі -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:site_name" content="КіберЛьвів" />
+  <meta property="og:title" content="КіберЛьвів — Кіберспортивна академія та планувальник тренувань" />
+  <meta property="og:description" content="Аналізуйте ігровий час, уникайте вигорання та будуйте персональний тижневий план тренувань разом з тренерами у Львові." />
+  <meta property="og:image" content="assets/images/hero-arena.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="КіберЛьвів — Кіберспортивна академія" />
+  <meta name="twitter:description" content="Калькулятор ігрового часу, програми підготовки CS2, Dota 2, Valorant та LoL." />
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-cyberlviv.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#070b14"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/theme.js"></script>
+  <script src="js/analytics.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen flex flex-col antialiased transition-colors duration-200">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-cyan-500 focus:text-slate-950 focus:font-bold">
+    Перейти до основного вмісту
+  </a>
+
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+        <img src="assets/images/logo-cyberlviv.svg" alt="Логотип КіберЛьвів" width="38" height="38" class="w-9 h-9 rounded-lg" />
+        <span>Кібер<span class="text-cyan-600 dark:text-cyan-400">Львів</span></span>
+      </a>
+
+      <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="index.html" aria-current="page" class="px-3.5 py-2 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold">Головна</a>
+        <a href="programs.html" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Програми</a>
+        <a href="calculator.html" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Калькулятор плану</a>
+        <a href="about.html" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Про академію</a>
+        <a href="contacts.html" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Контакти</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" data-theme-toggle aria-label="Перемкнути світлу або темну тему" aria-pressed="true" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition">
+          <svg data-icon-sun class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m14.95 6.36l-.7-.7M6.41 6.41l-.7-.7m12.58 0l-.7.7M6.41 17.59l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg data-icon-moon class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="calculator.html" class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-sm font-bold shadow hover:opacity-95 transition">
+          Розрахувати план
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити мобільне меню" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian px-4 py-3 space-y-1">
+      <a href="index.html" aria-current="page" class="block px-3 py-2 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold text-sm">Головна</a>
+      <a href="programs.html" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 text-sm">Програми</a>
+      <a href="calculator.html" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 text-sm">Калькулятор плану</a>
+      <a href="about.html" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 text-sm">Про академію</a>
+      <a href="contacts.html" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 text-sm">Контакти</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-1">
+    <!-- Hero секція -->
+    <section class="relative overflow-hidden cyber-grid-bg border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 min-w-0 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+            <span>Арена у Львові · Онлайн по всій Україні</span>
+          </div>
+          <h1 class="text-[1.65rem] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight break-words">
+            Кіберспортивна академія <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-violet-500">«КіберЛьвів»</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            Перетворіть хаотичні вечірні матчі на системний прогрес. Наші тренери та інтелектуальний калькулятор ігрового часу допоможуть побудувати збалансований тижневий план без вигорання та шкоди для навчання.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="calculator.html" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-bold text-sm shadow-lg hover:opacity-95 transition">
+              Запустити калькулятор тренувань
+            </a>
+            <a href="programs.html" class="px-6 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-semibold text-sm hover:border-cyan-500 transition">
+              Переглянути програми
+            </a>
+          </div>
+          <dl class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200 dark:border-slate-800 max-w-lg">
+            <div>
+              <dt class="text-xs text-slate-500 dark:text-slate-400">Випускників</dt>
+              <dd class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">640+</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-slate-500 dark:text-slate-400">Зростання рангу</dt>
+              <dd class="text-xl sm:text-2xl font-extrabold text-cyan-600 dark:text-cyan-400">+42%</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-slate-500 dark:text-slate-400">Тренерів</dt>
+              <dd class="text-xl sm:text-2xl font-extrabold text-violet-600 dark:text-violet-400">12 Pro</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-6 min-w-0">
+          <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 cyber-glow bg-slate-950">
+            <img src="assets/images/hero-arena.png" alt="Тренувальна кіберспортивна арена академії КіберЛьвів" width="1280" height="720" class="w-full h-auto object-cover" />
+            <div class="p-4 sm:p-5 bg-white/95 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Ключовий інструмент</p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white">Аналіз ігрового часу за методикою 45/30/25</p>
+              </div>
+              <a href="calculator.html" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition">
+                Протестувати зараз →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Напрямки підготовки (динамічно з data.json) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-1">Дисципліни</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Напрямки підготовки в академії</h2>
+        </div>
+        <a href="programs.html" class="text-sm font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">Усі навчальні програми →</a>
+      </div>
+
+      <div id="disciplines-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="col-span-full text-sm text-slate-500 dark:text-slate-400">Завантаження дисциплін...</div>
+      </div>
+    </section>
+
+    <!-- Переваги методології -->
+    <section class="bg-slate-100/80 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800/80 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-1">Науковий підхід</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Чому звичайний «грінд» не працює</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-extrabold mb-4">01</div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Аудит витраченого часу</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Виявляємо перекіс у бік бездумних рейтингових матчів та автоматично обчислюємо індекс ефективності підготовки.
+            </p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center font-extrabold mb-4">02</div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Баланс і захист від вигорання</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Враховуємо тривалість сну, навчальне навантаження студента та обов'язкові дні відновлення без екрана.
+            </p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-extrabold mb-4">03</div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Готовий тижневий графік</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Калькулятор формує структурований план Пн–Нд із поділом на Aim-розминку, матчі та VOD-розбір, який можна зберегти.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Карусель відгуків (Swiper.js) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-1">Результати гравців</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Відгуки випускників академії</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Попередній відгук" class="swiper-button-prev-custom px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold hover:border-cyan-500 transition">←</button>
+          <button type="button" aria-label="Наступний відгук" class="swiper-button-next-custom px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold hover:border-cyan-500 transition">→</button>
+        </div>
+      </div>
+
+      <div id="testimonials-swiper" class="swiper pb-10">
+        <div id="testimonials-wrapper" class="swiper-wrapper"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-2.5 font-extrabold text-base text-slate-900 dark:text-white mb-3">
+          <img src="assets/images/logo-cyberlviv.svg" alt="Емблема КіберЛьвів" width="28" height="28" class="w-7 h-7 rounded-md" />
+          <span>КіберЛьвів</span>
+        </div>
+        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+          Регіональний центр системної підготовки кіберспортсменів у Львові та онлайн.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-bold text-slate-900 dark:text-white mb-3">Навігація</h3>
+        <ul class="space-y-2 text-slate-600 dark:text-slate-400">
+          <li><a href="index.html" class="hover:text-cyan-500">Головна</a></li>
+          <li><a href="programs.html" class="hover:text-cyan-500">Програми тренувань</a></li>
+          <li><a href="calculator.html" class="hover:text-cyan-500">Калькулятор часу</a></li>
+          <li><a href="about.html" class="hover:text-cyan-500">Про академію</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold text-slate-900 dark:text-white mb-3">Арена у Львові</h3>
+        <ul class="space-y-2 text-slate-600 dark:text-slate-400">
+          <li>вул. Стрийська, 48Г, Львів</li>
+          <li>Пн–Нд: 10:00 – 22:00</li>
+          <li>+38 (067) 412-88-30</li>
+          <li>academy@cyberlviv.ua</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold text-slate-900 dark:text-white mb-3">Швидкий старт</h3>
+        <p class="text-slate-600 dark:text-slate-400 mb-3">Отримайте безкоштовний аудит ігрового графіка за 2 хвилини.</p>
+        <a href="calculator.html" class="inline-flex items-center px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs hover:bg-cyan-400 transition">
+          Відкрити калькулятор →
+        </a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>© <span id="current-year">2026</span> Кіберспортивна академія «КіберЛьвів». Навчальний вебпроєкт.</span>
+      <span>HTML5 · Tailwind CSS · JavaScript · Chart.js · Swiper</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

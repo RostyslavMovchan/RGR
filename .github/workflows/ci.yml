@@ -1,0 +1,72 @@
+name: CI/CD — Перевірка коду та деплой КіберЛьвів
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate:
+    name: Валідація HTML5, JSON та внутрішніх посилань
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримання коду репозиторію
+        uses: actions/checkout@v4
+
+      - name: Налаштування Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Валідація data/data.json
+        run: |
+          python -c "import json; data = json.load(open('data/data.json', encoding='utf-8')); assert 'programs' in data and 'disciplines' in data; print('JSON OK:', len(data['programs']), 'programs')"
+
+      - name: Перевірка HTML5 структури, семантики та локальних посилань
+        run: |
+          python - << 'EOF'
+          import re
+          from pathlib import Path
+
+          html_files = ["index.html", "programs.html", "calculator.html", "about.html", "contacts.html"]
+          for name in html_files:
+              p = Path(name)
+              assert p.exists(), f"Missing {name}"
+              text = p.read_text(encoding="utf-8")
+              for tag in ["<header", "<nav", "<main", "<footer", "<h1"]:
+                  assert tag in text, f"{name} missing semantic tag {tag}"
+              for m in re.finditer(r'(?:src|href)="([^"#?]+)"', text):
+                  ref = m.group(1)
+                  if ref.startswith("http") or ref.startswith("mailto:") or ref.startswith("tel:"):
+                      continue
+                  assert Path(ref).exists(), f"{name} has broken local reference: {ref}"
+          print("All 5 HTML pages and local assets verified successfully.")
+          EOF
+
+  deploy:
+    name: Деплой на GitHub Pages
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Отримання коду репозиторію
+        uses: actions/checkout@v4
+
+      - name: Підготовка артефакту сайту
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Публікація на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
